@@ -1,553 +1,453 @@
-  # CSharpNumerics
-A numerical package that deals with scientific computing and mathematical analysis of discretizations and iterative processes
-https://www.nuget.org/packages/CSharpNumerics/
+[<img src="https://github.com/backlundtransform/CSharpNumerics/blob/master/CharpNumerics.png" height="350"/>](https://github.com/backlundtransform/CSharpNumerics/blob/master/CharpNumerics.png)
 
-## Numeric Extensions
+A comprehensive numerical library for **scientific computing**, **mathematical analysis**, and **iterative processes** in C#.
+[NuGet Package](https://www.nuget.org/packages/CSharpNumerics/)
 
-Get the Factorial of int 
+---
 
-`Factorial(this int number)`
+## ✨ Features
 
-E.g 
+* 🔢 Numerical extensions (Factorial, derivatives, integrals, root finding, etc.)
+* 📈 Vectors, matrices, and complex numbers
+* 🌊 Vector fields (Gradient, Divergence, Curl, Laplacian)
+* 🧠 Complex and real function analysis
+* 🔬 Fourier, Laplace, and Monte Carlo transforms
+* 📉 Differential equation solvers (Runge–Kutta, Trapezoidal, etc.)
+* 📊 Statistics and regression tools
+* ✨ Interpolation methods
+* 🤖 Machine Learning
+* 🔗 Full integration with LINQ and extension methods
 
-`5.Factorial()`
+---
 
-Outputs 120
+## 📘 Numeric Extensions
 
-Findining roots using  Newton–Raphson method
+### Factorial
 
-`Func<double, double> func = (double x) => Math.Pow(x,2) - 4`
+```csharp
+int result = 5.Factorial(); // 120
+```
 
-`func.NewtonRaphson()`
+### Root Finding (Newton–Raphson)
 
-Outputs 2
+```csharp
+Func<double, double> func = x => Math.Pow(x, 2) - 4;
+double root = func.NewtonRaphson(); // 2
+```
+
+---
 
 ### Derivative
 
-To derivate a function use:
+```csharp
+Func<double, double> f = x => Math.Pow(x, 2);
+Func<double, double> g = x => 4 * x - 3;
+var result = f.Derivate(g, 1);
+```
 
-`Derivate(this Func<double, double> func, double variablevalue, int order=1)`
+Supports **Chain**, **Product**, and **Quotient** rules via:
 
-Calculate higher order derivative by setting the order parameter 
+```csharp
+var result = f.Derivate(g, Numerics.Enums.DerivateOperator.Product);
+```
 
-E.g with Chain rule
+Multiple variables:
 
-`double funcG(double x) => 4 * x - 3`
- 
-`Func<double, double> funcF=(double x) => Math.Pow(x, 2)`
- 
-`var result = funcF.Derivate(funcG,1)`
+```csharp
+Func<double[], double> func = vars => vars[0] * vars[1];
+var dfdx = func.Derivate(new double[] { 2, 3 }, index: 0);
+```
 
-By using Numerics.Enums.DerivateOperator the Chain rule, Product rule, or Quotient rule can be used
+Or with vectors:
 
-`var result = funcF.Derivate(funcG,Numerics.Enums.DerivateOperator.Product)`
+```csharp
+Func<Vector, double> func = v => v.x * v.y;
+var dfdx = func.Derivate(new Vector(2, 3, 0), Cartesian.X);
+```
 
-`var result = funcF.Derivate(funcG,Numerics.Enums.DerivateOperator.Quotient)`
+Derivate series:
 
-If several variables use:
+```csharp
+Func<double, double> displacement = t => 9.81 * Math.Pow(t, 2) / 2;
+var velocity = displacement.GetSeries(0, 10, 1000).Derivate();
+```
 
-`Derivate(this Func<double[], double> func, double[] variables, int index, int order=1)`
+---
 
-Or use the vector (x,y,z)  
+## ∫ Integrals
 
-`Derivate(this Func<Vector, double> func, Vector variables, Cartesian cartesian, int order=1)`
+Trapezoidal rule:
 
-Also possible derivate series
+```csharp
+Func<double, double> f = x => Math.Sin(x);
+double integral = f.Integrate(0, Math.PI);
+```
 
- `Func<double, double> displacement = (double time) => 9.81 * Math.Pow(time, 2) / 2`
- 
- `var velocity = displacement.GetSeries(0, 10, 1000).Derivate()`
+Integrate a series or timeseries:
 
-### Integrals
-
-To integrate a function with Trapezoidal rule use:
-
-`Integrate(this Func<double, double> func, double lowerLimit, double upperLimit)`
-
-To integrate a timeserie 
-
-`Integrate(this List<Numerics.Models.TimeSerie> data)`
-
-TimeSerie is a model with the properties TimeStamp as DateTime and Value as double 
-
-To integrate a serie  
-
-`Integrate(this List<Numerics.Models.Serie> data)`
-
-Serie model is a model with the properties Index as double and Value as double
+```csharp
+List<TimeSerie> ts = ...;
+double total = ts.Integrate();
+```
 
 ### Monte Carlo Integration
 
-To solve double integrals with Monte Carlo method use:
+```csharp
+Func<(double x, double y), double> func = p => p.x * p.y;
+double result = func.Integrate((0, 1), (0, 1));
+```
 
-`Integrate(this Func<(double x, double y), double> func, (double lowerLimit, double upperLimit) xlimit, (double lowerLimit, double upperLimit) ylimit)`
+---
 
-or triple integral
+## 🧩 Complex Numbers
 
-`Integrate(this Func<Vector, double> func, Vector lowerLimit, Vector upperLimit)`
+```csharp
+var a = new ComplexNumber(3, 2);
+var b = new ComplexNumber(5, 3);
 
+var sum = a + b;
+var product = a * b;
+var power = a.Pow(2); // 5 + 12i
+```
 
+Exponential:
 
-## The complex object
+```csharp
+new ComplexNumber(0, Math.PI).Exponential(); // -1
+```
 
-To work with Complex numbers use this struct: 
+---
 
-`ComplexNumber(double re, double im)`
+## 🧭 Vector
 
-E.g Arithmetics
+```csharp
+var a = new Vector(5, 3, 0);
+var b = new Vector(2, 6, 0);
 
-  `var a = new ComplexNumber(3, 2);`
-  
-   `var b = new ComplexNumber(5, 3);`
-   
-   `var sum= a + b;`
-   
-   `var difference =a-b;`
-   
-   `var product =a*b;`
-   
-   `var quotient= a / b;`
-   
-Power of complex number
-   
-   `var i = new ComplexNumber(3, 2); i.Pow(2);`
-        
-output:  5+12*i
+var dot = a.Dot(b);
+var cross = a.Cross(b);
+```
 
-Calculate Imaginary exponents
+From spherical coordinates:
 
-  `var i = new ComplexNumber(0, Math.PI);
-    i.Exponential()`
+```csharp
+var v = Vector.FromSphericalCoordinates(radius, inclination, azimuth);
+```
 
-output:  -1
+Vector of any length:
 
-## The vector object
+```csharp
+double[] ydata =
+{
+    1,3,5,7,9,11,13,15,17,19
+};
+var y = new VectorN(ydata);
+```
 
-To work with vectors use this struct:
+---
 
-  `Vector(double x, double y, double z)`
+## 🧮 Matrix
 
-or from two points
+```csharp
+var A = new Matrix(new double[,] { { 1, 3, 7 }, { 5, 2, 9 } });
+var transpose = A.Transpose();
+var det = A.Determinant();
+var inv = A.Inverse();
 
-  `Vector((double,double, double) p1, (double, double, double) p2)`
+Arithmetic:
 
-Following methods could be used:
+var B = new Matrix(new double[,] { { 2, 5, 1 }, { 4, 3, 7 } });
+var sum = A + B;
+var product = A * B;
 
-1. Scalar product
+With vector:
 
-  `Dot(Vector b)`
+var x = new Vector(2, 1, 3);
+var y = A * x;
+```
 
-2. Vector product
+---
 
- `Cross(Vector b)`
+## 📦 Tensor (multi-dimensionell)
 
-3. Projection between two vectors
+```csharp
 
-  `Projection(Vector b)`
+var tensor = new Tensor(2, 3);
 
-4. Reflection between two vectors
+tensor[0, 0] = 1;
+tensor[0, 1] = 2;
+tensor[0, 2] = 3;
+tensor[1, 0] = 4;
+tensor[1, 1] = 5;
+tensor[1, 2] = 6;
 
-  `Reflection(Vector b)`
+tensor.Fill(10);
 
- Using Sperical Coordinates
+var tensorB = new Tensor(2, 3);
+tensorB.Fill(5);
 
-   `var v=Vector.FromSphericalCoordinates(radius, inclination, azimuth)`
+var sum = tensor + tensorB;
+var diff = tensor - tensorB;
+var prod = tensor * tensorB;
+var div = tensor / tensorB;
 
-or covert to sperical from cartesian
 
-   `v.ToSphericalCoordinates()`
+var tensor1D = new Tensor(3);
+tensor1D.Values[0] = 1;
+tensor1D.Values[1] = 2;
+tensor1D.Values[2] = 3;
 
-Metods to get radius, inclination, azimuth
+var tensor1D2 = new Tensor(3);
+tensor1D2.Values[0] = 4;
+tensor1D2.Values[1] = 5;
+tensor1D2.Values[2] = 6;
 
-   `GetMagnitude(), GetInclination(),GetAzimuth()`
+double dot = tensor1D.Dot(tensor1D2); // 1*4 + 2*5 + 3*6 = 32
+```
 
-E.g 
+---
 
-  `var a = new Vector(5, 3, 0);`
-
-   `var b = new Vector(2, 6, 0);`
-
-   `var skalar = a.Dot(b);`
-
-   `var vector = a.Cross(b);`
-
-
-E.g Arithmetics
-
-  `var a = new Vector(2, 2, 0);`
-  
-   `var b = new Vector(2, 2, 0);`
-   
-   `var sum= a + b;`
-   
-   `var difference =a-b;`
-
-   `var product =3*b;`
-
-## The matrix object	
-
-To work with matrix use this struct:
-
-  `Matrix(double[,] values)`
-
-E.g 
-
-  `var matrix = new Matrix(new double[,] { { 1, 3, 7 }, { 5, 2, 9 } });`
-
-Get Transpose
-
-`var transposematrix = matrix.Transpose();`
-
-Get Inverse
-
-`var inv = matrix.Inverse();`
-
-
-Get Pascal matrix
-
-`var pascalMatrix = new Matrix(new double[6, 6]).Pascal()`
-
-Get Adjugate
-
-`var adj = matrix.Adjugate();`
-
-Get Determinant
-
-` var det = matrix.Determinant()`
-
-output values 
-
-`matrix.values`
-
-or Identity matrix
-
- `matrix.identity`
-
-E.g Arithmetics
-
-  `var a = new Matrix(new double[,] { { 5, 7, 2 }, { -2, 9, 4 } });`
-  
-  `var b = new Matrix(new double[,] {{ 1, 3, 7 }, { 5, 2, 9} });`
-   
-   `var sum= a + b;`
-   
-   `var difference =a-b;`
-   
-   `var product =a*b;`
-   
-Or
-
-  `var b = 3`
-
-  `var product =b*a;`
-
-  `var quotient= a / b;`
-
-
-Or  
-
-   `var a = new Matrix(new double[,] { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 }});`
-
-   `var b = new Vector(2, 1, 3);`
-
-   `var product =a*b;`
-
-## The vectorfield object
+## 🌐 Vector Field
 
 ### Gradient
 
-Calculate for one point
-
-  `Func<Vector, double> func = (Vector p) => Math.Pow(p.x, 2) * Math.Pow(p.y, 3);`
-
-  `var v=func.Gradient((1, -2, 0))`
-
-Calculate for range
-
- `var grad = func.Gradient(-4, -4, -4, 1, 8);`
-
-Where the parameters are minimum value of x,y,z the step size, and the length. The range in this example is -4<=x<=4,-4<=y<=4,-4<=z<=4. 
-This method will return new Dictionary<Vector, Vector> where the key is the point and value is the calculated function value for that point.
-Save the data to csv 
-
-  `grad.Save(@"${path}\${file}.csv");`
+```csharp
+Func<Vector, double> f = p => Math.Pow(p.x, 2) * Math.Pow(p.y, 3);
+var grad = f.Gradient((1, -2, 0));
+```
 
 ### Divergence
 
-Calculate for one point
+```csharp
+var field = new VectorField(p => Math.Sin(p.x * p.y),
+                            p => Math.Cos(p.x * p.y),
+                            p => Math.Exp(p.z));
 
- `double fx(Vector p) => Math.Sin(p.x * p.y);`
-
- `double fy(Vector p) => Math.Cos(p.x * p.y);`
-
- `double fz(Vector p) => Math.Pow(Math.E, p.z);`
-
- `var field = new VectorField(fx, fy, fz);`
-
- `var div = field.Divergence((1, 2, 2))`
+double div = field.Divergence((1, 2, 2));
+```
 
 ### Curl
 
-Calculate for one point
-           
- `double fx(Vector p) => 4*p.z;`
+```csharp
+var field = new VectorField(p => p.y, p => -p.x, p => 0);
+var curl = field.Curl((1, 4, 2));
+```
 
- `double fy(Vector p) => p.y *Math.Pow(p.x,3);`
+---
 
- `double fz(Vector p) => p.z * Math.Pow(p.y,2);`
+## ⚙️ Transform
 
- `var field = new VectorField(fx, fy, fz);`
+### FFT
 
- `var v = field.Curl((1, 4, 2));`
+```csharp
+Func<double, double> f = t => Math.Exp(-t * t / 0.02);
+var freq = f.FastFouriertransform(-0.5, 0.5, 100)
+             .ToFrequencyResolution(100);
+```
 
-Calculate for range. It is done in same way as for gradient E.g save both the vector field and curl to file:
+### Laplace Transform
 
-  `double fx(Vector p) => p.y;`
+```csharp
+double result = f.LaplaceTransform(2.0);
+```
 
-  `double fy(Vector p) => -p.x;`
+---
 
-   `double fz(Vector p) => 0;`
+## 📐 Differential Equations
 
-   `var w = new VectorField(fx, fy, fz);`
-    
-   `var data= w.EvaluateRange(-4,-4,4,1,8);`
-            
-   `var curl = w.Curl(-4, -4, 4, 1, 8);`
+### Runge–Kutta (RK4)
 
-  `data.Save(@"${path}\${file}.csv");`
+```csharp
+Func<(double t, double y), double> f = v => Math.Tan(v.y) + 1;
+var result = f.RungeKutta(1, 1.1, 0.025, 1);
+```
 
-  `curl.Save(@"${path}\${file}.csv");`
+### Linear Systems
 
-### Laplacian
+```csharp
+var result = A.LinearSystemSolver(b);
+var eigenValues = A.EigenValues();
+```
+```csharp
+var matrix = new Matrix(new double[,] { { 1, -2, 3 }, { -1, 1, -2 }, { 2, -1, -1 } });
 
-Calculate for one point
+var vector = new VectorN(new double[] { 7, -5, 4 });
 
-  `Func<Vector, double> func = (Vector p) => Math.Pow(p.x, 2) * Math.Pow(p.y, 3);`
+var result = matrix.LinearSystemSolver(vector);
 
-  `var v=func.Laplacian((1, -2, 0))`
+```
+---
 
-## The complex function object
+## 📊 Statistics
 
-To work with Complex functions use this struct: 
+```csharp
+var noise = new Random().GenerateNoise(4);
+double median = ts.Median(p => p.Value);
+double std = ts.StandardDeviation(p => p.Value);
+```
+Coefficient of determination:
+```csharp
+var data = new[] { (1.0, 5.0), (2.0, 1.0), (3.0, 4.0), (4.0, 6.0) };
+double r2 = data.CoefficientOfDetermination(p => (p.Item1, p.Item2));
+```
 
- `ComplexFunction(Func<(double x, double y), double> re, Func<(double x, double y), double> im)`
+Regression:
 
-E.g:
+```csharp
+var (slope, intercept, corr) = serie.LinearRegression(p => (p.Index, p.Value));
+var expFunc = serie.ExponentialRegression(p => (p.Index, p.Value));
+```
 
-  `double fx((double x, double y) p) => Math.Pow(Math.E, p.x) * Math.Cos(p.y);`
 
-  `double fy((double x, double y) p) => Math.Pow(Math.E, p.x) * Math.Sin(p.y);`
+K-nearest neighbors:
 
-   `var fz = new ComplexFunction(fx, fy);`
+```csharp
+var data = new List<(double x, double y, int c)> { (7,7,0), (7,4,0), (3,4,1), (1,4,1) };
+int classification = data.KnearestNeighbors(p => (p.x, p.y, p.c), (3,7), 3);
+```
 
-or 
+---
+##  ✨ Interpolation
 
-   `ComplexNumber fz(ComplexNumber z) => new ComplexNumber(Math.Pow(Math.E, z.realPart) * Math.Cos(z.imaginaryPart), Math.Pow(Math.E, z.realPart) * Math.Sin(z.imaginaryPart));` 
+CSharpNumerics provides a unified interpolation API supporting linear and logarithmic scales:
 
- To derivate a complex function use:
-            
-   `Derivate(this ComplexFunction func, ComplexNumber variables, int order = 1)`
+* **Linear**
+* **Log–Log** (log x, log y)
+* **Lin–Log** (lin x, log y)
+* **Log–Lin** (log x, lin y)
 
-### Cauchy–Riemann equations
+All methods are routed through one central function.
 
-To test if analytic fuction in a point using Cauchy–Riemann equations:
-	
-   `fz.IsAnalytical((x0,y0))`
 
-### Jacobian
+```csharp
+public enum InterpolationType
+{
+    Linear,
+    Logarithmic,   // log–log
+    LogLin,
+    LinLog
+}
+```
 
-To get the Jacobian as a Matrix
+```csharp
+double Interpolate<T>(
+    this IEnumerable<T> source,
+    Func<T, (double x, double y)> selector,
+    double index,
+    InterpolationType type);
+```
 
-   `fz.Jacobian((x0,y0))`
+Example:
 
+```csharp
+var data = new List<Serie>
+{
+    new Serie { Index = 1, Value = 10 },
+    new Serie { Index = 10, Value = 100 }
+};
 
-## Transform
+double y = data.Interpolate(
+    p => (p.Index, p.Value),
+    3.5,
+    InterpolationType.Linear
+);
+```
 
-E.g use a lowpass filter to remove noise from a signal
+---
 
-`var result =input.LowPassFilter(output).ToList()`
+## 🤖 Machine Learning
 
-### Fast Fourier transform
+CSharpNumerics includes a **lightweight, fully numerical machine learning framework** designed for **research, experimentation, and educational use**.
+The focus is on **transparency**, **mathematical clarity**, and **pipeline-based model evaluation** — not black-box automation.
 
-To use a fast fourier transform use extentionsmethods
-from a list of complexnumber 
+All models are implemented directly on top of the library’s **Matrix** and **Vector** primitives.
 
-`FastFouriertransform(this List<ComplexNumber> numbers)`
 
-to calculate the inverse fast fourier transform
+Models can be combined with:
 
-`List<ComplexNumber> InverseFastFouriertransform(this List<ComplexNumber> numbers)`
+* **Scalers** (e.g. StandardScaler)
+* **Feature selectors** (e.g. SelectKBest)
+* **Cross-validation strategies**
+* **Hyperparameter search grids**
 
-E.g Convert a Gaussian pulse from the time domain to the frequency domain and save result.
+```csharp
+    var pipelineGrid = new PipelineGrid()
+    .AddModel<RandomForest>(g => g
+        .Add("NumTrees", 50, 100, 200)
+        .Add("MaxDepth", 5, 8, 10))
+    .AddModel<Logistic>(g => g
+        .Add("LearningRate", 0.05, 0.1)
+        .Add("MaxIterations", 1000, 2000)
+        .AddScaler<StandardScaler>(s => {})
+        .AddSelector<SelectKBest>(s => s
+           .Add("K", 1, 2)))
+    .AddModel<DecisionTree>(g => g
+        .Add("MaxDepth", 3, 5, 8))
+    .AddModel<KNearestNeighbors>(g => g
+        .Add("K", 3, 5, 7));
+```
 
-`Func<double, double> func = (double t) => 1 / (4 * Math.Sqrt(2 * Math.PI * 0.01)) * (Math.Exp(-t * t / (2 * 0.01)));`
+Rolling (time-aware) cross validation is supported for both **classification** and **regression** tasks.
 
-`var timeseries = func.GetSeries(-0.5, 0.5, 100);`
+```csharp
+var cv = new RollingCrossValidator(pipelineGrid, folds: 5);
+var result = cv.Run(X, y);
 
-`timeseries.Save(@"\timeserie.csv");`
+var bestModel = result.BestPipeline;
+var score = result.BestScore;
+```
 
-GetSeries takes the interval and how many values to return
+####  📊 Classification Models
 
-`var frequency = func.FastFouriertransform(-0.5, 0.5, 100).ToFrequencyResolution(100);`
+Supported classifiers include:
 
-`frequency.Save(@"\frequency.csv");`
+* Logistic Regression
+* Decision Tree
+* Random Forest
+* K-Nearest Neighbors
+* Naive Bayes
+* Linear SVC
+* Kernel SVC
+* MLP Classifier
 
 
-ToFrequencyResolution takes the sample rate and will return the frequency as index and the magnitude of the complex number as value
+####  📈 Regression Models
 
-### Discrete Fourier transform
+Supported regression models:
 
-Use in the same way as a fast fourier transform 
+* Linear Regression
+* Ridge Regression (L2)
+* Lasso Regression (L1)
+* Elastic Net (L1 + L2)
+* Linear SVR
+* Kernel SVR
+* MLP Regressor
 
-`DiscreteFourierTransform(this List<ComplexNumber> numbers)`
+---
 
-### LaplaceTransform
+## 📎 Tips
 
-Calculate the laplace transform for s value
+* All methods are available as **extension methods** — just `using Numerics.Extensions`.
+* You can **export data** with `.Save(path)` for CSV visualization.
+* Works with LINQ pipelines for composable scientific workflows.
 
-`LaplaceTransform(this Func<double, double> func, double s)`
 
-or it's invers from t value
 
-`InverseLaplaceTransform(this Func<double, double> func, double t)`
 
-## Differential Equations
 
-### Runge–Kutta
+## 🧠 Example: Full Workflow
 
-The Runge–Kutta (R4) method uses this extension method 
+```csharp
+Func<double, double> func = x => Math.Sin(x);
+var integral = func.Integrate(0, Math.PI);
+var derivative = func.Derivate(Math.PI / 4);
+var fft = func.FastFouriertransform(-1, 1, 100);
+```
 
-`RungeKutta(this Func<(double t, double y), double> func, double min, double max, double stepSize, double yInitial)`
+---
 
-E.g yprim =tan(y)+1 with the initial-value problem  y0=1 and 1<= t <= 1.1 and step size 0.025
+## 🧾 License
 
-`Func<(double y, double t), double> func = ((double t, double y) v) => Math.Tan(v.y) +1`
-         
-`var result = func.RungeKutta(1,1.1,0.025,1)`
-
-It is also possible using Explicit Runge–Kutta methods by defining the Runge–Kutta matrix, weights and nodes
-
-`var result = func.RungeKutta(1,1.1,0.025,1,new Matrix(new double[,] { { 0, 0, 0 }, { 0.5, 0, 0 }, { 0, 0.5, 0 }, { 0, 0, 1 } }), new double[] { 1.0 / 6.0, 1.0 / 3.0, 1.0 / 3.0, 1.0 / 6.0 }, new double[] { 0.0, 0.5, 0.5, 1 })`
-
-Or solve ode by using the Trapezoidal rule
-
-`var result = func.TrapezoidalRule(1, 1.1, 0.00025, 1);`
-
-### Matrix differential equation 
-
-Extension methods to solve linear equation system  
-
-`LinearSystemSolver(this Matrix matrix, Vector vector)`
-
-or gauss elimination
-
-`GaussElimination(this Matrix matrix, Vector vector)`
-
-for N values
-
-`GaussElimination(this Matrix matrix, List<double> vector)`
-
-Find eigen values of matrix 
-
-`var result = matrix.EigenValues()`
-
-Find Eigenvector if knowing a eigenvalue of a matrix (in this example 1)
-
-`var result =matrix.EigenVector(1)`
-
-To solve a linear system of differential equations use OdeSolver with initial value y(0)=x(0)=tZero when t=0
-
-`List<Func<double,double>> OdeSolver(this Matrix matrix, double tZero)`
-
-
-## Statistics
-
-Generate zero-mean white noise with a variance of 4 using Random
-
-`var rnd = new Random()`
-
-`rnd.GenerateNoise(4)`
-
-
-To calculate the median use linq in the same way as calculating avarerage, sum, max or min
-
-`timeseries.Median(p => p.Value)`
-
-To calculate the standard deviation
-
-`timeseries.StandardDeviation(p => p.Value)`
-
-To calculate the variance
-
-`timeseries.Variance(p => p.Value)`
-
-To calculate the covariance if model has X,Y properties
-
-`series.Covariance(p => (p.X,p.Y))`
-
-There is also a Statistics class containing static methods
-
-E.g  get normal distribution curve 
-
- `Numerics.Methods.Statistics.NormalDistribution(variance, mean)`
-
-Extension method for calculating cumulative sum of list
-
-`CumulativeSum<T>(this IEnumerable<T> enumerable, Func<T, double> func)`
-
-### Interpolation
-
-Linear interpolation of a timeserie
-
-`LinearInterpolationTimeSerie(this IEnumerable<TimeSerie> ts, DateTime timeStamp)`
-
-Or serie
-
-`LinearInterpolation<T>(this IEnumerable<T> ts,  Func<T, (double x, double y)> func, double index)`
-
-E.g
-
-`var value = serie.LinearInterpolation(p=>(p.Index, p.Value),1)` 
-
-
-### Regression
-
-Linear regression that will return intercept correlation and slope
-
-`LinearRegression<T>(this IEnumerable<T> enumerable, Func<T, (double x, double y)> func)`
-
-E.g
-
-`var serie = new List<Serie>() 
-{ new Serie() { Index = 3.0, Value = 0.62},
-new Serie() { Index = 3.4, Value = 0.93 },
-new Serie() { Index = 3.8, Value = 1.08 }};`
-
-`var (slope, intercept, correlation) = serie.LinearRegression(p=>(p.Index, p.Value))`
-
-Exponetial regression that will return a exponetial function
-
-`var func = serie.ExponentialRegression(p => (p.Index, p.Value));`
-
-Logistic regression using slope and intercept
-
- `LogisticRegression<T>(this IEnumerable<T> enumerable, Func<T, (double x, double y)> func, double slope, double intercept)`
- 
- Calculate Confidence Intervals
- 
- `var (lower,upper) = timeserie.ConfidenceIntervals(p => p.Value, 0.95)`
- 
- Get K nearest neighbors 
- 
-   `var timeserie = new List<(double x, double y, int classification)>() { (7, 7, 0), (7, 4, 0), (3, 4, 1), (1, 4, 1) } `
-   
-   `var classification = timeserie.KnearestNeighbors(p=> (p.x, p.y, p.classification),(3,7),3)`
- 
-
- 
-
-
-
-
+MIT License © 2025 — [CSharpNumerics](https://www.nuget.org/packages/CSharpNumerics)
 
 
