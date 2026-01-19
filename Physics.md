@@ -1,7 +1,3 @@
-Absolut! Här är ett förslag på en **engelsk README-sektion** för din **KinematicsExtensions** med scalar- och vektorversioner, inklusive Free Fall, Constant Velocity, Constant Acceleration, SUVAT och Circular Motion:
-
----
-
 ## Kinematics Extensions
 
 The `KinematicsExtensions` class provides a set of extension methods for performing common kinematic calculations in both **scalar** and **vector** form. It covers free fall, constant velocity, constant acceleration, time-independent SUVAT equations, and circular motion.
