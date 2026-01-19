@@ -7,10 +7,10 @@ A comprehensive numerical library for **scientific computing**, **mathematical a
 
 ## ✨ Features 
 
-* 🔢 Numerical analys
+* 🔢 [Numerical analys](https://github.com/backlundtransform/CSharpNumerics/wiki/Numerics)
 
-* 📊 Statistics
+* 📊 [Statistics](https://github.com/backlundtransform/CSharpNumerics/wiki/Statistics)
 
 * 🤖 [Machine Learning](https://github.com/backlundtransform/CSharpNumerics/wiki/Machine-Learning)
 
-* ⚛️ Physics
+* ⚛️ [Physics](https://github.com/backlundtransform/CSharpNumerics/wiki/physics)
