@@ -12,3 +12,5 @@ A comprehensive numerical library for **scientific computing**, **mathematical a
 * 📊 Statistics
 
 * 🤖 Machine Learning
+
+* ⚛️ Physics
