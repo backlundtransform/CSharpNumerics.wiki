@@ -11,6 +11,6 @@ A comprehensive numerical library for **scientific computing**, **mathematical a
 
 * 📊 Statistics
 
-* 🤖 Machine Learning
+* 🤖 [Machine Learning](https://github.com/backlundtransform/CSharpNumerics/wiki/Machine-Learning)
 
 * ⚛️ Physics
