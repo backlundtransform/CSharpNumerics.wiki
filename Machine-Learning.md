@@ -51,7 +51,7 @@ var score = result.BestScore;
 ```
 
 
-## 📅 TimeSeries Leave-One-Group-Out CV
+## 📅Grouped TimeSeries CV
 Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
 
 ```
