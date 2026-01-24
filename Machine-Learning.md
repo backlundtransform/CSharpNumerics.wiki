@@ -1,7 +1,7 @@
 
 CSharpNumerics includes a **lightweight, fully numerical machine learning framework** designed for **research, experimentation, and educational use**.
 The focus is on **transparency**, **mathematical clarity**, and **pipeline-based model evaluation** — not black-box automation.
-
+## ➡️ Pipelines
 All models are implemented directly on top of the library’s **Matrix** and **Vector** primitives.
 
 Models can be combined with:
@@ -11,9 +11,6 @@ Models can be combined with:
 * **Cross-validation strategies**
 * **Hyperparameter search grids**
 
----
-
-## ➡️ Pipelines
 
 ```csharp
 var pipelineGrid = new PipelineGrid()
@@ -33,19 +30,10 @@ var pipelineGrid = new PipelineGrid()
 ```
 
 ---
-
-## 🔄 Cross-Validation Techniques
-
 CSharpNumerics supports multiple cross-validation strategies for **time series** and **tabular data**:
 
-* **⏩ Rolling Cross-Validation**: Train on first folds, validate on the next fold, then roll forward. Works for classification and regression.
-* **📅 TimeSeries Leave-One-Group-Out CV**: Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
-* **🔢 K-Fold**: Standard K-Fold CV for independent samples. Randomly splits data into K folds, training on K-1 folds and testing on the remaining fold.
-* **⚖️ Stratified K-Fold**: Preserves class distribution in each fold for classification tasks.
-
-
-
-### Visualization of Time-Aware CV
+## ⏩ Rolling Cross-Validation
+Train on first folds, validate on the next fold, then roll forward. Works for classification and regression.
 
 **1. Rolling CV**
 
@@ -54,9 +42,17 @@ Train: [1 2 3] | Test: [4]
 Train: [1 2 3 4] | Test: [5]
 Train: [1 2 3 4 5] | Test: [6]
 ...
+```csharp
+var cv = new RollingCrossValidator(pipelineGrid, folds: 5);
+var result = cv.Run(X, y); 
+var bestModel = result.BestPipeline; 
+var score = result.BestScore;
+
 ```
 
-**2. Leave-One-Group-Out CV (daily groups)**
+
+## 📅 TimeSeries Leave-One-Group-Out CV
+Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
 
 ```
 Groups:  [Day1] [Day2] [Day3] [Day4] [Day5]
@@ -66,16 +62,9 @@ Fold2: Train -> Day1,Day3-Day5 | Test -> Day2
 Fold3: Train -> Day1-Day2,Day4-Day5 | Test -> Day3
 ...
 ```
-
-* Rolling CV **respects order**, moves forward step by step.
-* Leave-One-Group-Out CV **respects grouping**, leaving one group out per iteration.
-
-
-
-### Loading CSV into `TimeSeries`
-
 ```csharp
 var ts = TimeSeries.FromCsv("data.csv", sep: ',');
+
 ```
 
 CSV format:
@@ -98,6 +87,7 @@ var result = cv.Run(ts, "Target");
 ```
 
 ---
+
 
 ## 📊 Classification Models
 
