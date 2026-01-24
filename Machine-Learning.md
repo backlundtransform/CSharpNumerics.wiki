@@ -42,6 +42,7 @@ Train: [1 2 3] | Test: [4]
 Train: [1 2 3 4] | Test: [5]
 Train: [1 2 3 4 5] | Test: [6]
 ...
+```
 ```csharp
 var cv = new RollingCrossValidator(pipelineGrid, folds: 5);
 var result = cv.Run(X, y); 
