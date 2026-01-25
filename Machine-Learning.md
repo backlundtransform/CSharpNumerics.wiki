@@ -52,7 +52,7 @@ var score = result.BestScore;
 ```
 
 
-🔁 K-Fold Cross-Validation
+## 🔁 K-Fold Cross-Validation
 
 Split data into K equally sized folds.
 Each fold is used once as the test set while the remaining folds form the training set.
