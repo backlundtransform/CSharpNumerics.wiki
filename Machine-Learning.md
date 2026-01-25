@@ -67,11 +67,8 @@ No temporal assumptions
 
 All samples are evaluated exactly once
 
-
----
-
  Visualization (K = 5)
-
+```
 Data:   [ 1  2  3  4  5 ]
 
 Fold 1:
@@ -89,10 +86,9 @@ Train: [ 1  2  3  5 ] | Test: [ 4 ]
 Fold 5:
 Train: [ 1  2  3  4 ] | Test: [ 5 ]
 
+```
 Each fold contributes equally to the final score.
 
-
----
 
 ```csharp
 
