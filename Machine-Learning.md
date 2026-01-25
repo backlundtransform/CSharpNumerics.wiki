@@ -44,7 +44,7 @@ Train: [1 2 3 4 5] | Test: [6]
 ...
 ```
 ```csharp
-var cv = new RollingCrossValidator(pipelineGrid, folds: 5);
+var cv = new RollingCrossValidator(pipelineGrid);
 var result = cv.Run(X, y); 
 var bestModel = result.BestPipeline; 
 var score = result.BestScore;
@@ -52,7 +52,60 @@ var score = result.BestScore;
 ```
 
 
-## 📅 Leave one out CV
+🔁 K-Fold Cross-Validation
+
+Split data into K equally sized folds.
+Each fold is used once as the test set while the remaining folds form the training set.
+
+Works for classification and regression on tabular data.
+
+Key characteristics:
+
+Order of samples does not matter
+
+No temporal assumptions
+
+All samples are evaluated exactly once
+
+
+---
+
+ Visualization (K = 5)
+
+Data:   [ 1  2  3  4  5 ]
+
+Fold 1:
+Train: [ 2  3  4  5 ] | Test: [ 1 ]
+
+Fold 2:
+Train: [ 1  3  4  5 ] | Test: [ 2 ]
+
+Fold 3:
+Train: [ 1  2  4  5 ] | Test: [ 3 ]
+
+Fold 4:
+Train: [ 1  2  3  5 ] | Test: [ 4 ]
+
+Fold 5:
+Train: [ 1  2  3  4 ] | Test: [ 5 ]
+
+Each fold contributes equally to the final score.
+
+
+---
+
+```csharp
+
+var cv = new KFoldCrossValidator(pipelineGrid, folds: 5);
+var result = cv.Run(X, y);
+
+var bestModel = result.BestPipeline;
+var score = result.BestScore;
+
+```
+---
+
+## 📅 Leave one out Cross-Validation
 Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
 
 ```
