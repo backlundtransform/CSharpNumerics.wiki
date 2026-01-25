@@ -52,7 +52,7 @@ var score = result.BestScore;
 ```
 
 
-## 📅 Grouped Timeseries CV
+## 📅 Leave one out CV
 Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
 
 ```
@@ -80,10 +80,10 @@ Timestamp,Feature1,Feature2,Target
 
 * `Timestamp` column is automatically parsed to `DateTime`.
 * Remaining columns are treated as numerical features.
-* Specify the **target column** when running `TimeSeriesCrossValidator.Run`:
+* Specify the **target column** when running `LeaveOneOutCrossValidator.Run`:
 
 ```csharp
-var cv = new TimeSeriesCrossValidator(pipelineGrid, new DailyGrouping());
+var cv = new LeaveOneOutCrossValidator(pipelineGrid, new DailyGrouping());
 var result = cv.Run(ts, "Target");
 ```
 
