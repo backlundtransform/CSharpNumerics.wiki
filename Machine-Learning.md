@@ -101,7 +101,7 @@ var score = result.BestScore;
 ```
 ---
 
-## 📅 Leave one out Cross-Validation
+## 📅 Grouped Cross-Validation
 Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
 
 ```
