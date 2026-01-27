@@ -5,7 +5,6 @@ A comprehensive numerical library for **scientific computing**, **mathematical a
 
 ---
 
----
 
 ## ✨ Features 
 📘 Full documentation, theory, and examples are available in the Wiki:
