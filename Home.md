@@ -18,7 +18,7 @@ A comprehensive numerical library for **scientific computing**, **mathematical a
 
 ## Learning Resources
 
-### CSharpNumerics – YouTube Playlist
+CSharpNumerics – YouTube Playlist
 
 A playlist covering numerical methods and scientific computing in C#.
 
