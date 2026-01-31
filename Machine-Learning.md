@@ -137,6 +137,134 @@ var result = cv.Run(ts, "Target");
 ```
 
 ---
+Det här är **riktigt bra dokumentation redan** 👌
+Strukturen är tydlig, exemplen är pedagogiska och visualiseringarna sitter. Det som saknas nu är exakt det du själv identifierar: **ett mentalt ramverk för datatyper + gruppering** så att användaren inte behöver gissa.
+
+Jag föreslår **ett enda nytt avsnitt** som förklarar detta en gång – och sedan kan resten av dokumentet vara kort och självbärande.
+
+Nedan är ett **färdigt markdown-tillägg** som passar rakt in i din stil (inga HTML-problem, tydliga ikoner, ML-terminologi som communityn känner igen).
+
+---
+
+## 🧩 Data Types & Grouping
+
+CSharpNumerics separates **data representation** from **cross-validation strategy**.
+This makes it possible to apply the same validation logic to **tabular data**, **grouped data**, and **time series** without duplicating algorithms.
+
+### Supported data containers
+
+| Type               | Description                | Typical use                  |
+| ------------------ | -------------------------- | ---------------------------- |
+| `Matrix + VectorN` | Pure numerical data        | Classic ML datasets          |
+| `Series`           | Indexed, non-temporal data | Grouped / panel data         |
+| `TimeSeries`       | Time-indexed data          | Forecasting, temporal models |
+
+---
+
+## 📦 Matrix + VectorN (Tabular Data)
+
+The most basic form.
+No grouping, no temporal assumptions.
+
+```csharp
+var result = cv.Run(X, y);
+```
+
+Used by:
+
+* `KFoldCrossValidator`
+* `RollingCrossValidator` (without grouping)
+* `LeaveOneOutCrossValidator` (each row = one group)
+
+---
+
+## 📊 Series (Grouped, Non-Temporal Data)
+
+`Series` represents indexed data where **order does not imply time**, but **group membership matters**
+(e.g. customer, company, department, gender).
+
+Typical examples:
+
+* Multiple measurements per company
+* Survey responses grouped by person
+* Panel / longitudinal data without time dependency
+
+```csharp
+var series = Series.FromCsv("data.csv");
+
+var cv = new LeaveOneOutCrossValidator(pipelineGrid);
+var result = cv.Run(series, targetColumn: "Target");
+```
+
+If `Groups` are present:
+
+* Leave-One-Out becomes **Leave-One-Group-Out**
+* All samples from the same group are kept together
+
+---
+
+## ⏱️ TimeSeries (Temporal Data)
+
+`TimeSeries` extends `Series` with a `DateTime[] Time` axis.
+
+Key properties:
+
+* Order matters
+* Leakage must be avoided
+* Grouping often represents **time intervals**
+
+```csharp
+var ts = TimeSeries.FromCsv("data.csv");
+
+var cv = new RollingCrossValidator(pipelineGrid);
+var result = cv.Run(ts, "Target");
+```
+
+### Time-based grouping
+
+You can explicitly group a `TimeSeries` using an `ITimeGrouping` strategy:
+
+```csharp
+var cv = new LeaveOneOutCrossValidator(pipelineGrid);
+var result = cv.Run(ts, "Target", new DailyGrouping());
+```
+
+Examples of groupings:
+
+* Daily
+* Weekly
+* Monthly
+* Custom intervals
+
+---
+
+## 🔗 Grouping vs Cross-Validation (Important Concept)
+
+**Grouping is not a cross-validation strategy.**
+It is an **input constraint** used by some validators.
+
+| Validator                   | Uses grouping | Temporal awareness |
+| --------------------------- | ------------- | ------------------ |
+| `KFoldCrossValidator`       | ❌             | ❌                  |
+| `LeaveOneOutCrossValidator` | ✅ (optional)  | ❌                  |
+| `RollingCrossValidator`     | ✅ (implicit)  | ✅                  |
+
+Think of it as:
+
+> **Cross-validator decides *how* to split**
+> **Grouping decides *what must stay together***
+
+---
+
+## 🧠 Mental Model Summary
+
+* Use **K-Fold** for classic ML datasets
+* Use **Leave-One-Out** when groups must not be mixed
+* Use **Rolling CV** when time order matters
+* Use **Series** when data is grouped but not temporal
+* Use **TimeSeries** when time defines causality
+
+---
 
 
 ## 📊 Classification Models
