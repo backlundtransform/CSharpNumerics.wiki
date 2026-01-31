@@ -135,15 +135,6 @@ Timestamp,Feature1,Feature2,Target
 var cv = new LeaveOneOutCrossValidator(pipelineGrid, new DailyGrouping());
 var result = cv.Run(ts, "Target");
 ```
-
----
-Det här är **riktigt bra dokumentation redan** 👌
-Strukturen är tydlig, exemplen är pedagogiska och visualiseringarna sitter. Det som saknas nu är exakt det du själv identifierar: **ett mentalt ramverk för datatyper + gruppering** så att användaren inte behöver gissa.
-
-Jag föreslår **ett enda nytt avsnitt** som förklarar detta en gång – och sedan kan resten av dokumentet vara kort och självbärande.
-
-Nedan är ett **färdigt markdown-tillägg** som passar rakt in i din stil (inga HTML-problem, tydliga ikoner, ML-terminologi som communityn känner igen).
-
 ---
 
 ## 🧩 Data Types & Grouping
@@ -175,7 +166,6 @@ Used by:
 * `KFoldCrossValidator`
 * `RollingCrossValidator` (without grouping)
 * `LeaveOneOutCrossValidator` (each row = one group)
-
 
 
  📊 Series (Grouped, Non-Temporal Data)
@@ -219,8 +209,6 @@ var cv = new RollingCrossValidator(pipelineGrid);
 var result = cv.Run(ts, "Target");
 ```
 
-### Time-based grouping
-
 You can explicitly group a `TimeSeries` using an `ITimeGrouping` strategy:
 
 ```csharp
@@ -236,8 +224,6 @@ Examples of groupings:
 * Custom intervals
 
 ---
-
-## 🔗 Grouping vs Cross-Validation (Important Concept)
 
 **Grouping is not a cross-validation strategy.**
 It is an **input constraint** used by some validators.
