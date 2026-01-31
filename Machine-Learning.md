@@ -204,15 +204,12 @@ Key properties:
 
 Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
 
----
 Groups:  [Day1] [Day2] [Day3] [Day4] [Day5]
 
 Fold1: Train -> Day2-Day5 | Test -> Day1
 Fold2: Train -> Day1,Day3-Day5 | Test -> Day2
 Fold3: Train -> Day1-Day2,Day4-Day5 | Test -> Day3
 ...
-
----
 
 ```csharp
 var ts = TimeSeries.FromCsv("data.csv");
