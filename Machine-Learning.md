@@ -102,38 +102,37 @@ var score = result.BestScore;
 ---
 
 ## 📅 Leave-One-Out Cross-Validation
-Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
+
+Each sample is used once as the test set, while all remaining samples form the training set.
+
+Works for classification and regression on **tabular data**.
 
 ```
-Groups:  [Day1] [Day2] [Day3] [Day4] [Day5]
+Data:   [ 1  2  3  4  5 ]
 
-Fold1: Train -> Day2-Day5 | Test -> Day1
-Fold2: Train -> Day1,Day3-Day5 | Test -> Day2
-Fold3: Train -> Day1-Day2,Day4-Day5 | Test -> Day3
-...
-```
-```csharp
-var ts = TimeSeries.FromCsv("data.csv", sep: ',');
+Fold 1:
+Train: [ 2  3  4  5 ] | Test: [ 1 ]
 
-```
+Fold 2:
+Train: [ 1  3  4  5 ] | Test: [ 2 ]
 
-CSV format:
-
-```
-Timestamp,Feature1,Feature2,Target
-2026-01-01,1.0,9.0,1
-2026-01-02,2.0,8.0,0
-2026-01-03,3.0,7.0,1
+Fold 3:
+Train: [ 1  2  4  5 ] | Test: [ 3 ]
 ...
 ```
 
-* `Timestamp` column is automatically parsed to `DateTime`.
-* Remaining columns are treated as numerical features.
-* Specify the **target column** when running `LeaveOneOutCrossValidator.Run`:
+Key characteristics:
+
+* No grouping
+* No temporal assumptions
+* Each sample is evaluated exactly once
 
 ```csharp
-var cv = new LeaveOneOutCrossValidator(pipelineGrid, new DailyGrouping());
-var result = cv.Run(ts, "Target");
+var cv = new LeaveOneOutCrossValidator(pipelineGrid);
+var result = cv.Run(X, y);
+
+var bestModel = result.BestPipeline;
+var score = result.BestScore;
 ```
 ---
 
@@ -152,7 +151,7 @@ Supported data containers
 
 ---
 
-📦 Matrix + VectorN (Tabular Data)
+**📦 Matrix + VectorN (Tabular Data)**
 
 The most basic form.
 No grouping, no temporal assumptions.
@@ -168,7 +167,7 @@ Used by:
 * `LeaveOneOutCrossValidator` (each row = one group)
 
 
- 📊 Series (Grouped, Non-Temporal Data)
+ **📊 Series (Grouped, Non-Temporal Data)**
 
 `Series` represents indexed data where **order does not imply time**, but **group membership matters**
 (e.g. customer, company, department, gender).
@@ -192,7 +191,7 @@ If `Groups` are present:
 * All samples from the same group are kept together
 
 
-⏱️ TimeSeries (Temporal Data)
+**⏱️ TimeSeries (Temporal Data)**
 
 `TimeSeries` extends `Series` with a `DateTime[] Time` axis.
 
@@ -215,18 +214,14 @@ You can explicitly group a `TimeSeries` using an `ITimeGrouping` strategy:
 var cv = new LeaveOneOutCrossValidator(pipelineGrid);
 var result = cv.Run(ts, "Target", new DailyGrouping());
 ```
+Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
+Groups:  [Day1] [Day2] [Day3] [Day4] [Day5]
 
-Examples of groupings:
+Fold1: Train -> Day2-Day5 | Test -> Day1
+Fold2: Train -> Day1,Day3-Day5 | Test -> Day2
+Fold3: Train -> Day1-Day2,Day4-Day5 | Test -> Day3
+...
 
-* Daily
-* Weekly
-* Monthly
-* Custom intervals
-
----
-
-**Grouping is not a cross-validation strategy.**
-It is an **input constraint** used by some validators.
 
 | Validator                   | Uses grouping | Temporal awareness |
 | --------------------------- | ------------- | ------------------ |
