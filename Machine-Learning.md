@@ -123,6 +123,42 @@ var score = result.BestScore;
 
 ---
 
+## 🔀 ShuffleSplit Cross-Validation
+
+Randomly splits data into a **training set** and a **test set** multiple times. Works for **classification** and **regression**. Unlike K-Fold, not all samples are guaranteed to appear in a test set.
+
+**Example visualization (3 splits, 20% test size)**
+
+```
+Split 1: Train [1 2 3 4] | Test [5]
+Split 2: Train [1 3 4 5] | Test [2]
+Split 3: Train [2 3 4 5] | Test [1]
+...
+```
+
+```csharp
+var cv = new ShuffleSplitCrossValidator(
+    pipelineGrid,
+    n_splits: 5,
+    testSize: 0.2,
+    trainSize: 0.8,
+    randomState: 42);
+
+var result = cv.Run(X, y);
+
+var bestModel = result.BestPipeline;
+var score = result.BestScore;
+```
+
+**Key points:**
+
+* **Randomly shuffles** data before each split
+* Can perform **multiple iterations** (`n_splits`)
+* **Does not guarantee** all samples are tested exactly once
+* Useful for **large datasets** where full K-Fold is costly
+* Can be combined with **Pipelines**, **Series**, or **TimeSeries**
+
+---
 ## 📅 Leave-One-Out Cross-Validation
 
 Train on all rows except one, test on the held-out row, then iterate. Works for **tabular or grouped data**.
