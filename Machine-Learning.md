@@ -51,6 +51,7 @@ var score = result.BestScore;
 
 ```
 
+---
 
 ## 🔁 K-Fold Cross-Validation
 
@@ -201,6 +202,18 @@ Key properties:
 * Leakage must be avoided
 * Grouping often represents **time intervals**
 
+Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
+
+---
+Groups:  [Day1] [Day2] [Day3] [Day4] [Day5]
+
+Fold1: Train -> Day2-Day5 | Test -> Day1
+Fold2: Train -> Day1,Day3-Day5 | Test -> Day2
+Fold3: Train -> Day1-Day2,Day4-Day5 | Test -> Day3
+...
+
+---
+
 ```csharp
 var ts = TimeSeries.FromCsv("data.csv");
 
@@ -208,19 +221,10 @@ var cv = new RollingCrossValidator(pipelineGrid);
 var result = cv.Run(ts, "Target");
 ```
 
-You can explicitly group a `TimeSeries` using an `ITimeGrouping` strategy:
-
 ```csharp
 var cv = new LeaveOneOutCrossValidator(pipelineGrid);
 var result = cv.Run(ts, "Target", new DailyGrouping());
 ```
-Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
-Groups:  [Day1] [Day2] [Day3] [Day4] [Day5]
-
-Fold1: Train -> Day2-Day5 | Test -> Day1
-Fold2: Train -> Day1,Day3-Day5 | Test -> Day2
-Fold3: Train -> Day1-Day2,Day4-Day5 | Test -> Day3
-...
 
 
 | Validator                   | Uses grouping | Temporal awareness |
