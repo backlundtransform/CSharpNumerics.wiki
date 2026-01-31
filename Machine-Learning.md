@@ -242,11 +242,13 @@ var result = cv.Run(ts, "Target", new DailyGrouping());
 * Leakage must be avoided
 * Grouping often represents **time intervals**
 
-| Validator                   | Uses grouping | 
-| --------------------------- | ------------- | 
-| `KFoldCrossValidator`       | ❌           |
-| `LeaveOneOutCrossValidator` | ✅   |
-| `RollingCrossValidator`     | ✅   | 
+| Validator                       | Uses grouping | Temporal awareness | Notes                                                                                 |
+| ------------------------------- | ------------- | ------------------ | ------------------------------------------------------------------------------------- |
+| `KFoldCrossValidator`           | ❌             | ❌                  | Classic tabular K-Fold; all samples used exactly once.                                |
+| `LeaveOneOutCrossValidator`     | ✅ (optional)  | ❌                  | Extreme case of K-Fold; can act as Leave-One-Group-Out if groups are provided.        |
+| `RollingCrossValidator`         | ✅ (implicit)  | ✅                  | Designed for time series; respects temporal order to prevent leakage.                 |
+| `ShuffleSplitCrossValidator`    | ❌             | ❌                  | Random train/test splits; multiple iterations; not all rows guaranteed to be tested.  |
+| `StratifiedKFoldCrossValidator` | ❌             | ❌                  | Maintains class proportions; only for classification; useful for imbalanced datasets. |
 
 
 ---
