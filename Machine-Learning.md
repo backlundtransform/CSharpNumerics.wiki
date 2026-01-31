@@ -29,13 +29,15 @@ var pipelineGrid = new PipelineGrid()
         .Add("K", 3, 5, 7));
 ```
 
----
 CSharpNumerics supports multiple cross-validation strategies for **time series** and **tabular data**:
 
-## ⏩ Rolling Cross-Validation
-Train on first folds, validate on the next fold, then roll forward. Works for classification and regression.
+---
 
-**1. Rolling CV**
+## ⏩ Rolling Cross-Validation
+
+Train on first folds, validate on the next fold, then roll forward. Works for **classification** and **regression**.
+
+**Example visualization**
 
 ```
 Train: [1 2 3] | Test: [4]
@@ -43,90 +45,99 @@ Train: [1 2 3 4] | Test: [5]
 Train: [1 2 3 4 5] | Test: [6]
 ...
 ```
+
 ```csharp
 var cv = new RollingCrossValidator(pipelineGrid);
 var result = cv.Run(X, y); 
 var bestModel = result.BestPipeline; 
 var score = result.BestScore;
-
 ```
+
+**Key points:**
+
+* Always respects **temporal order**
+* Prevents **data leakage**
+* Works well for **time series forecasting**
 
 ---
 
 ## 🔁 K-Fold Cross-Validation
 
-Split data into K equally sized folds.
-Each fold is used once as the test set while the remaining folds form the training set.
+Split data into **K equally sized folds**. Each fold is used once as test while remaining folds form the training set. Works for **classification** and **regression** on tabular data.
 
-Works for classification and regression on tabular data.
-
-Key characteristics:
-
-Order of samples does not matter
-
-No temporal assumptions
-
-All samples are evaluated exactly once
-
- Visualization (K = 5)
-```
-Data:   [ 1  2  3  4  5 ]
-
-Fold 1:
-Train: [ 2  3  4  5 ] | Test: [ 1 ]
-
-Fold 2:
-Train: [ 1  3  4  5 ] | Test: [ 2 ]
-
-Fold 3:
-Train: [ 1  2  4  5 ] | Test: [ 3 ]
-
-Fold 4:
-Train: [ 1  2  3  5 ] | Test: [ 4 ]
-
-Fold 5:
-Train: [ 1  2  3  4 ] | Test: [ 5 ]
+**Visualization (K = 5)**
 
 ```
-Each fold contributes equally to the final score.
+Data: [ 1 2 3 4 5 ]
 
+Fold 1: Train [2 3 4 5] | Test [1]
+Fold 2: Train [1 3 4 5] | Test [2]
+Fold 3: Train [1 2 4 5] | Test [3]
+Fold 4: Train [1 2 3 5] | Test [4]
+Fold 5: Train [1 2 3 4] | Test [5]
+```
 
 ```csharp
-
 var cv = new KFoldCrossValidator(pipelineGrid, folds: 5);
 var result = cv.Run(X, y);
 
 var bestModel = result.BestPipeline;
 var score = result.BestScore;
+```
+
+**Key points:**
+
+* **Order of samples does not matter**
+* No temporal assumptions
+* All samples are evaluated **exactly once**
+
+---
+
+## 🧮 Stratified K-Fold Cross-Validation
+
+Used for **classification** with **imbalanced classes**. Ensures that each fold preserves the **class proportions**.
+
+**Example visualization (K = 5)**
 
 ```
+Class distribution in dataset: 90% class 0, 10% class 1
+
+Fold 1: Train -> 80% class0 / 20% class1 | Test -> 90% class0 / 10% class1
+Fold 2: Train -> 80% class0 / 20% class1 | Test -> 90% class0 / 10% class1
+...
+```
+
+```csharp
+var cv = new StratifiedKFoldCrossValidator(pipelineGrid, folds: 5);
+var result = cv.Run(X, y); // y contains class labels
+
+var bestModel = result.BestPipeline;
+var score = result.BestScore;
+```
+
+**Key points:**
+
+* Maintains **class distribution** in every fold
+* Works **only for classification**
+* Ideal for **imbalanced datasets**
+
 ---
 
 ## 📅 Leave-One-Out Cross-Validation
 
-Each sample is used once as the test set, while all remaining samples form the training set.
+Train on all rows except one, test on the held-out row, then iterate. Works for **tabular or grouped data**.
 
-Works for classification and regression on **tabular data**.
+**Example visualization**
 
 ```
-Data:   [ 1  2  3  4  5 ]
+Data: [ 1 2 3 4 5 ]
 
-Fold 1:
-Train: [ 2  3  4  5 ] | Test: [ 1 ]
-
-Fold 2:
-Train: [ 1  3  4  5 ] | Test: [ 2 ]
-
-Fold 3:
-Train: [ 1  2  4  5 ] | Test: [ 3 ]
-...
+Fold 1: Train [2 3 4 5] | Test [1]
+Fold 2: Train [1 3 4 5] | Test [2]
+Fold 3: Train [1 2 4 5] | Test [3]
+Fold 4: Train [1 2 3 5] | Test [4]
+Fold 5: Train [1 2 3 4] | Test [5]
 ```
-
-Key characteristics:
-
-* No grouping
-* No temporal assumptions
-* Each sample is evaluated exactly once
 
 ```csharp
 var cv = new LeaveOneOutCrossValidator(pipelineGrid);
@@ -135,75 +146,45 @@ var result = cv.Run(X, y);
 var bestModel = result.BestPipeline;
 var score = result.BestScore;
 ```
----
 
-## 🧩 Data Types & Grouping
+**Key points:**
 
-CSharpNumerics separates **data representation** from **cross-validation strategy**.
-This makes it possible to apply the same validation logic to **tabular data**, **grouped data**, and **time series** without duplicating algorithms.
-
-Supported data containers
-
-| Type               | Description                | Typical use                  |
-| ------------------ | -------------------------- | ---------------------------- |
-| `Matrix + VectorN` | Pure numerical data        | Classic ML datasets          |
-| `Series`           | Indexed, non-temporal data | Grouped / panel data         |
-| `TimeSeries`       | Time-indexed data          | Forecasting, temporal models |
+* Extreme case of K-Fold where **K = n**
+* Guarantees each sample is used as test **exactly once**
+* Can be combined with **groups** if needed
 
 ---
 
-**📦 Matrix + VectorN (Tabular Data)**
+## 📦 Grouped Cross-Validation
 
-The most basic form.
-No grouping, no temporal assumptions.
+Used when **samples belong to groups** and all samples from the same group must stay together. Works for **classification** and **regression**.
 
-```csharp
-var result = cv.Run(X, y);
+**Example visualization 📊 Series**
+
+```
+Groups: [A] [B] [C] [D] [E]
+
+Fold 1: Train -> B, C, D, E | Test -> A
+Fold 2: Train -> A, C, D, E | Test -> B
+Fold 3: Train -> A, B, D, E | Test -> C
+...
 ```
 
-Used by:
-
-* `KFoldCrossValidator`
-* `RollingCrossValidator` (without grouping)
-* `LeaveOneOutCrossValidator` (each row = one group)
-
-
- **📊 Series (Grouped, Non-Temporal Data)**
-
-`Series` represents indexed data where **order does not imply time**, but **group membership matters**
-(e.g. customer, company, department, gender).
-
-Typical examples:
-
-* Multiple measurements per company
-* Survey responses grouped by person
-* Panel / longitudinal data without time dependency
-
 ```csharp
-var series = Series.FromCsv("data.csv");
-
 var cv = new LeaveOneOutCrossValidator(pipelineGrid);
-var result = cv.Run(series, targetColumn: "Target");
+var result = cv.Run(series, targetColumn: "Target", groupColumn: "Department"); 
 ```
 
-If `Groups` are present:
+**Key points:**
 
-* Leave-One-Out becomes **Leave-One-Group-Out**
-* All samples from the same group are kept together
+* Groups can be anything: **customer, company, department, gender**
+* Ensures **all group members stay together**
+* Often called **Leave-One-Group-Out**
 
-
-**⏱️ TimeSeries (Temporal Data)**
-
-`TimeSeries` extends `Series` with a `DateTime[] Time` axis.
-
-Key properties:
-
-* Order matters
-* Leakage must be avoided
-* Grouping often represents **time intervals**
+**Example visualization ⏱️ TimeSeries**
 
 Train on all groups except one, test on the held-out group, then iterate. Groups can be days, weeks, or custom intervals.
-
+```
 Groups:  [Day1] [Day2] [Day3] [Day4] [Day5]
 
 Fold1: Train -> Day2-Day5 | Test -> Day1
@@ -212,36 +193,25 @@ Fold2: Train -> Day1,Day3-Day5 | Test -> Day2
 
 Fold3: Train -> Day1-Day2,Day4-Day5 | Test -> Day3
 ...
-
+```
 ```csharp
 var ts = TimeSeries.FromCsv("data.csv");
 
-var cv = new RollingCrossValidator(pipelineGrid);
-var result = cv.Run(ts, "Target");
-```
-
-```csharp
 var cv = new LeaveOneOutCrossValidator(pipelineGrid);
 var result = cv.Run(ts, "Target", new DailyGrouping());
 ```
+**Key points:**
 
+* Order matters
+* Leakage must be avoided
+* Grouping often represents **time intervals**
 
-| Validator                   | Uses grouping | Temporal awareness |
-| --------------------------- | ------------- | ------------------ |
-| `KFoldCrossValidator`       | ❌             | ❌                  |
-| `LeaveOneOutCrossValidator` | ✅ (optional)  | ❌                  |
-| `RollingCrossValidator`     | ✅ (implicit)  | ✅                  |
+| Validator                   | Uses grouping | 
+| --------------------------- | ------------- | 
+| `KFoldCrossValidator`       | ❌           |
+| `LeaveOneOutCrossValidator` | ✅   |
+| `RollingCrossValidator`     | ✅   | 
 
-
-
- **Cross-validator decides *how* to split**
- **Grouping decides *what must stay together***
-
-* Use **K-Fold** for classic ML datasets
-* Use **Leave-One-Out** when groups must not be mixed
-* Use **Rolling CV** when time order matters
-* Use **Series** when data is grouped but not temporal
-* Use **TimeSeries** when time defines causality
 
 ---
 
