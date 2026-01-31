@@ -151,7 +151,7 @@ Nedan är ett **färdigt markdown-tillägg** som passar rakt in i din stil (inga
 CSharpNumerics separates **data representation** from **cross-validation strategy**.
 This makes it possible to apply the same validation logic to **tabular data**, **grouped data**, and **time series** without duplicating algorithms.
 
-### Supported data containers
+Supported data containers
 
 | Type               | Description                | Typical use                  |
 | ------------------ | -------------------------- | ---------------------------- |
@@ -161,7 +161,7 @@ This makes it possible to apply the same validation logic to **tabular data**, *
 
 ---
 
-## 📦 Matrix + VectorN (Tabular Data)
+📦 Matrix + VectorN (Tabular Data)
 
 The most basic form.
 No grouping, no temporal assumptions.
@@ -176,9 +176,9 @@ Used by:
 * `RollingCrossValidator` (without grouping)
 * `LeaveOneOutCrossValidator` (each row = one group)
 
----
 
-## 📊 Series (Grouped, Non-Temporal Data)
+
+ 📊 Series (Grouped, Non-Temporal Data)
 
 `Series` represents indexed data where **order does not imply time**, but **group membership matters**
 (e.g. customer, company, department, gender).
@@ -201,9 +201,8 @@ If `Groups` are present:
 * Leave-One-Out becomes **Leave-One-Group-Out**
 * All samples from the same group are kept together
 
----
 
-## ⏱️ TimeSeries (Temporal Data)
+⏱️ TimeSeries (Temporal Data)
 
 `TimeSeries` extends `Series` with a `DateTime[] Time` axis.
 
@@ -253,10 +252,6 @@ Think of it as:
 
 > **Cross-validator decides *how* to split**
 > **Grouping decides *what must stay together***
-
----
-
-## 🧠 Mental Model Summary
 
 * Use **K-Fold** for classic ML datasets
 * Use **Leave-One-Out** when groups must not be mixed
