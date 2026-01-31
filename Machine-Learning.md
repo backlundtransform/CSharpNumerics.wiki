@@ -234,10 +234,10 @@ It is an **input constraint** used by some validators.
 | `LeaveOneOutCrossValidator` | ✅ (optional)  | ❌                  |
 | `RollingCrossValidator`     | ✅ (implicit)  | ✅                  |
 
-Think of it as:
 
-> **Cross-validator decides *how* to split**
-> **Grouping decides *what must stay together***
+
+ **Cross-validator decides *how* to split**
+ **Grouping decides *what must stay together***
 
 * Use **K-Fold** for classic ML datasets
 * Use **Leave-One-Out** when groups must not be mixed
