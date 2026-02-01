@@ -345,7 +345,7 @@ Hyperparameters:
 All regressors implement `IRegressionModel`.
 
 
-**Linear Regression**
+**Linear**
 
 Class: `LinearRegression`
 
