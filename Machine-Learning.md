@@ -253,34 +253,164 @@ var result = cv.Run(ts, "Target", new DailyGrouping());
 
 ---
 
-
 ## 📊 Classification Models
 
-Supported classifiers:
+All classifiers implement `IClassificationModel` and operate directly on `Matrix` and `Vector` primitives.
 
-* Logistic Regression
-* Decision Tree
-* Random Forest
-* K-Nearest Neighbors
-* Naive Bayes
-* Linear SVC
-* Kernel SVC
-* MLP Classifier
+**Logistic Regression**
+
+Class: `Logistic`
+
+Hyperparameters:
+
+* `LearningRate`
+* `MaxIterations`
+* `L2` (optional regularization)
+
+
+**Decision Tree (Classifier)**
+
+Class: `DecisionTree`
+
+Hyperparameters:
+
+* `MaxDepth`
+* `MinSamplesSplit`
+* `MinSamplesLeaf`
+
+**Random Forest**
+
+Class: `RandomForest`
+
+Hyperparameters:
+
+* `NumTrees`
+* `MaxDepth`
+* `FeatureSubsampling`
+* `Bootstrap` (true/false)
+
+
+**K-Nearest Neighbors**
+
+Class: `KNearestNeighbors`
+
+Hyperparameters:
+
+* `K`
+* `DistanceMetric` (Euclidean, Manhattan)
+
+
+**Naive Bayes**
+
+Class: `NaiveBayes`
+
+Hyperparameters:
+(No tunable hyperparameters)
+
+**Support Vector Classifier (Linear)**
+
+Class: `LinearSVC`
+
+Hyperparameters:
+
+* `C` (regularization strength)
+* `MaxIterations`
+
+**Support Vector Classifier (Kernel)**
+
+Class: `KernelSVC`
+
+Hyperparameters:
+
+* `C`
+* `Kernel` (RBF, Polynomial)
+* `Gamma`
+* `Degree` (for polynomial kernel)
+
+**Multilayer Perceptron (Classifier)**
+
+Class: `MLPClassifier`
+
+Hyperparameters:
+
+* `HiddenLayers` (e.g. `64`, `64,32`)
+* `LearningRate`
+* `MaxIterations`
+* `Activation` (ReLU, Tanh, Sigmoid)
 
 ---
 
 ## 📈 Regression Models
 
-Supported regression models:
+All regressors implement `IRegressionModel`.
 
-* Linear Regression
-* Ridge Regression (L2)
-* Lasso Regression (L1)
-* Elastic Net (L1 + L2)
-* Linear SVR
-* Kernel SVR
-* MLP Regressor
 
----
+
+**Linear Regression**
+
+Class: `LinearRegression`
+
+Hyperparameters:
+(No tunable hyperparameters)
+
+**Ridge Regression (L2)**
+
+Class: `RidgeRegression`
+
+Hyperparameters:
+
+* `Alpha`
+
+
+**Lasso Regression (L1)**
+
+Class:`LassoRegression`
+
+Hyperparameters:
+
+* `Alpha`
+
+**Elastic Net (L1 + L2)**
+
+Class: `ElasticNetRegression`
+
+Hyperparameters:
+
+* `Alpha`
+* `L1Ratio`
+
+**Support Vector Regression (Linear)**
+
+Class: `LinearSVR`
+
+Hyperparameters:
+
+* `C`
+* `Epsilon`
+
+**Support Vector Regression (Kernel)**
+
+Class: `KernelSVR`
+
+Hyperparameters:
+
+* `C`
+* `Epsilon`
+* `Kernel`
+* `Gamma`
+* `Degree`
+
+
+
+**Multilayer Perceptron (Regressor)**
+
+Class: `MLPRegressor`
+
+Hyperparameters:
+
+* `HiddenLayers`
+* `LearningRate`
+* `MaxIterations`
+* `Activation`
 
 
