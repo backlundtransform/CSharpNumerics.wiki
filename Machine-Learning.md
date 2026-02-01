@@ -347,7 +347,7 @@ All regressors implement `IRegressionModel`.
 
 **Linear**
 
-Class: `LinearRegression`
+Class: `Linear`
 
 Hyperparameters:
 
@@ -356,7 +356,7 @@ Hyperparameters:
 
 **Ridge Regression (L2)**
 
-Class: `RidgeRegression`
+Class: `Ridge`
 
 Hyperparameters:
 
@@ -366,7 +366,7 @@ Hyperparameters:
 
 **Lasso Regression (L1)**
 
-Class:`LassoRegression`
+Class:`Lasso`
 
 Hyperparameters:
 
@@ -375,7 +375,7 @@ Hyperparameters:
 
 **Elastic Net (L1 + L2)**
 
-Class: `ElasticNetRegression`
+Class: `ElasticNet`
 
 Hyperparameters:
 
