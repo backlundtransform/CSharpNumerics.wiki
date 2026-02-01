@@ -265,8 +265,7 @@ Hyperparameters:
 
 * `LearningRate`
 * `MaxIterations`
-* `L2` (optional regularization)
-
+* `FitIntercept` 
 
 **Decision Tree (Classifier)**
 
@@ -276,7 +275,7 @@ Hyperparameters:
 
 * `MaxDepth`
 * `MinSamplesSplit`
-* `MinSamplesLeaf`
+
 
 **Random Forest**
 
@@ -286,8 +285,8 @@ Hyperparameters:
 
 * `NumTrees`
 * `MaxDepth`
-* `FeatureSubsampling`
-* `Bootstrap` (true/false)
+* `MinSamplesSplit`
+
 
 
 **K-Nearest Neighbors**
@@ -297,8 +296,6 @@ Class: `KNearestNeighbors`
 Hyperparameters:
 
 * `K`
-* `DistanceMetric` (Euclidean, Manhattan)
-
 
 **Naive Bayes**
 
@@ -314,7 +311,8 @@ Class: `LinearSVC`
 Hyperparameters:
 
 * `C` (regularization strength)
-* `MaxIterations`
+* `LearningRate`
+* `Epochs`
 
 **Support Vector Classifier (Kernel)**
 
@@ -324,6 +322,8 @@ Hyperparameters:
 
 * `C`
 * `Kernel` (RBF, Polynomial)
+* `LearningRate`
+* `Epochs`
 * `Gamma`
 * `Degree` (for polynomial kernel)
 
@@ -335,7 +335,7 @@ Hyperparameters:
 
 * `HiddenLayers` (e.g. `64`, `64,32`)
 * `LearningRate`
-* `MaxIterations`
+* `Epochs`
 * `Activation` (ReLU, Tanh, Sigmoid)
 
 ---
@@ -345,13 +345,14 @@ Hyperparameters:
 All regressors implement `IRegressionModel`.
 
 
-
 **Linear Regression**
 
 Class: `LinearRegression`
 
 Hyperparameters:
-(No tunable hyperparameters)
+
+* `LearningRate`
+* `FitIntercept`
 
 **Ridge Regression (L2)**
 
@@ -360,6 +361,7 @@ Class: `RidgeRegression`
 Hyperparameters:
 
 * `Alpha`
+* `FitIntercept`
 
 
 **Lasso Regression (L1)**
@@ -369,6 +371,7 @@ Class:`LassoRegression`
 Hyperparameters:
 
 * `Alpha`
+* `MaxIterations`
 
 **Elastic Net (L1 + L2)**
 
@@ -376,7 +379,7 @@ Class: `ElasticNetRegression`
 
 Hyperparameters:
 
-* `Alpha`
+* `Lambda`
 * `L1Ratio`
 
 **Support Vector Regression (Linear)**
@@ -387,6 +390,8 @@ Hyperparameters:
 
 * `C`
 * `Epsilon`
+* `LearningRate`
+* `Epochs`
 
 **Support Vector Regression (Kernel)**
 
@@ -395,11 +400,11 @@ Class: `KernelSVR`
 Hyperparameters:
 
 * `C`
-* `Epsilon`
+* `LearningRate`
+* `Epochs`
 * `Kernel`
 * `Gamma`
 * `Degree`
-
 
 
 **Multilayer Perceptron (Regressor)**
@@ -410,7 +415,8 @@ Hyperparameters:
 
 * `HiddenLayers`
 * `LearningRate`
-* `MaxIterations`
+* `Epochs`
+* `BatchSize`
+* `L2`
 * `Activation`
-
 
