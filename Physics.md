@@ -2,7 +2,7 @@
 
 The `KinematicsExtensions` class provides a set of extension methods for performing common kinematic calculations in both **scalar** and **vector** form. It covers free fall, constant velocity, constant acceleration, time-independent SUVAT equations, and circular motion.
 
-### Free Fall
+**Free Fall**
 
 Compute the velocity or time of a freely falling object:
 
@@ -15,7 +15,7 @@ Vector dir = new Vector(0,0,-1);
 Vector vVec = 10.0.FreeFallVelocity(dir);
 ```
 
-### Constant Velocity
+**Constant Velocity**
 
 Compute position given constant velocity:
 
@@ -27,7 +27,7 @@ Vector initialPosition = new Vector(1, 0, 0);
 Vector position = velocity.PositionFromConstantVelocity(4, initialPosition);
 ```
 
-### Constant Acceleration
+**Constant Acceleration**
 
 Compute velocity or position under constant acceleration:
 
@@ -45,7 +45,7 @@ Vector vVec = a.VelocityFromConstantAcceleration(3, v0);
 Vector sVec = a.PositionFromConstantAcceleration(2, v0, s0);
 ```
 
-### Time-Independent (SUVAT) Equations
+**Time-Independent (SUVAT) Equations**
 
 Compute kinematics without explicit time:
 
@@ -64,7 +64,7 @@ Vector finalVVec = a.VelocityFromDisplacement(s, v0);
 Vector displacementVec = a.DisplacementFromVelocities(finalVVec, v0);
 ```
 
-### Circular Motion
+**Circular Motion**
 
 Compute centripetal acceleration:
 
