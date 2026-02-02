@@ -1,13 +1,12 @@
 
 ## 📘 Numeric Extensions
 
-### Factorial
+**Factorial**
 
 ```csharp
 int result = 5.Factorial(); // 120
 ```
-
-### Root Finding (Newton–Raphson)
+**Root Finding (Newton–Raphson)**
 
 ```csharp
 Func<double, double> func = x => Math.Pow(x, 2) - 4;
@@ -16,7 +15,7 @@ double root = func.NewtonRaphson(); // 2
 
 ---
 
-### Δ Derivative
+## Δ Derivative
 
 ```csharp
 Func<double, double> f = x => Math.Pow(x, 2);
@@ -69,7 +68,7 @@ List<TimeSerie> ts = ...;
 double total = ts.Integrate();
 ```
 
-### Monte Carlo Integration
+**Monte Carlo Integration**
 
 ```csharp
 Func<(double x, double y), double> func = p => p.x * p.y;
@@ -188,14 +187,14 @@ double dot = tensor1D.Dot(tensor1D2); // 1*4 + 2*5 + 3*6 = 32
 
 ## 🌐 Vector Field
 
-### Gradient
+**Gradient**
 
 ```csharp
 Func<Vector, double> f = p => Math.Pow(p.x, 2) * Math.Pow(p.y, 3);
 var grad = f.Gradient((1, -2, 0));
 ```
 
-### Divergence
+**Divergence**
 
 ```csharp
 var field = new VectorField(p => Math.Sin(p.x * p.y),
@@ -205,7 +204,7 @@ var field = new VectorField(p => Math.Sin(p.x * p.y),
 double div = field.Divergence((1, 2, 2));
 ```
 
-### Curl
+**Curl**
 
 ```csharp
 var field = new VectorField(p => p.y, p => -p.x, p => 0);
@@ -216,7 +215,7 @@ var curl = field.Curl((1, 4, 2));
 
 ## ⚙️ Transform
 
-### FFT
+**FFT**
 
 ```csharp
 Func<double, double> f = t => Math.Exp(-t * t / 0.02);
@@ -224,7 +223,7 @@ var freq = f.FastFouriertransform(-0.5, 0.5, 100)
              .ToFrequencyResolution(100);
 ```
 
-### Laplace Transform
+**Laplace Transform**
 
 ```csharp
 double result = f.LaplaceTransform(2.0);
@@ -234,14 +233,14 @@ double result = f.LaplaceTransform(2.0);
 
 ## 📐 Differential Equations
 
-### Runge–Kutta (RK4)
+**Runge–Kutta (RK4)**
 
 ```csharp
 Func<(double t, double y), double> f = v => Math.Tan(v.y) + 1;
 var result = f.RungeKutta(1, 1.1, 0.025, 1);
 ```
 
-### Linear Systems
+## Linear Systems
 
 ```csharp
 var result = A.LinearSystemSolver(b);
