@@ -240,7 +240,7 @@ Func<(double t, double y), double> f = v => Math.Tan(v.y) + 1;
 var result = f.RungeKutta(1, 1.1, 0.025, 1);
 ```
 
-## 📐 Linear Systems
+##📏 Linear Systems
 
 ```csharp
 var result = A.LinearSystemSolver(b);
