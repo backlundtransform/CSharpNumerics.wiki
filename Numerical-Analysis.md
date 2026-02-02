@@ -16,7 +16,7 @@ double root = func.NewtonRaphson(); // 2
 
 ---
 
-### Derivative
+### Δ Derivative
 
 ```csharp
 Func<double, double> f = x => Math.Pow(x, 2);
