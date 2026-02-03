@@ -6,15 +6,19 @@ A comprehensive numerical library for **scientific computing**, **mathematical a
 ---
 
 
-## ✨ Features 
+## ✨ Features
 
-* 🔢 [Numerical Analysis](https://github.com/backlundtransform/CSharpNumerics/wiki/Numerical-Analysis)
+* 🔢 **[Numerical Analysis](https://github.com/backlundtransform/CSharpNumerics/wiki/Numerical-Analysis)**  
+  Core algorithms for root finding, integration, interpolation and solving differential equations built for precision and performance.
 
-* 📊 [Statistics](https://github.com/backlundtransform/CSharpNumerics/wiki/Statistics)
+* 📊 **[Statistics](https://github.com/backlundtransform/CSharpNumerics/wiki/Statistics)**  
+  Descriptive statistics, probability distributions and hypothesis testing for robust data analysis.
 
-* 🤖 [Machine Learning](https://github.com/backlundtransform/CSharpNumerics/wiki/Machine-Learning)
+* 🤖 **[Machine Learning](https://github.com/backlundtransform/CSharpNumerics/wiki/Machine-Learning)**  
+  Foundations for crossvalidation, regression, classification and optimization designed for explainability and numerical stability.
 
-* ⚛️ [Physics](https://github.com/backlundtransform/CSharpNumerics/wiki/physics)
+* ⚛️ **[Physics](https://github.com/backlundtransform/CSharpNumerics/wiki/physics)**  
+  Mathematical tools and models inspired by classical and computational physics applications.
 
 ## 🎓 Learning Resources
 
