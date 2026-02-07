@@ -266,6 +266,9 @@ Hyperparameters:
 * `LearningRate`
 * `MaxIterations`
 * `FitIntercept` 
+* `RegularizationStrength`
+* `Tolerance` 
+
 
 **Decision Tree (Classifier)**
 
